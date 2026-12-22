@@ -10,9 +10,10 @@ const shuffle = mix;
 
 function html(t) {
   return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/⟦([^/⟧]+)\/([^⟧]+)⟧/g, '<span class="fr"><span>$1</span><span>$2</span></span>')
     .replace(/\{([^|}]+)\|([^}]+)\}/g, '<ruby>$1<rt>$2</rt></ruby>');
 }
-const plain = t => String(t).replace(/\{([^|}]+)\|[^}]+\}/g, '$1');
+const plain = t => String(t).replace(/⟦([^/⟧]+)\/([^⟧]+)⟧/g, '$1/$2').replace(/\{([^|}]+)\|[^}]+\}/g, '$1');
 
 /* ───── 教科と学年 ───── */
 const SUBJ = { sa: '{算数|さんすう}', ko: '{国語|こくご}' };
