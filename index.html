@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f59e0b">
+<meta name="robots" content="noindex, nofollow">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="まなびノート小">
+<title>まなびノート 小学生</title>
+<style>
+  :root{--bg:#f6f7fb;--card:#fff;--ink:#1f2937;--sub:#6b7280;--line:#e5e7eb;--ok:#16a34a;--ng:#ef4444;--main:#f59e0b;--sa:#ef4444;--ko:#be185d}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;font-size:18px}
+  .wrap{max-width:440px;margin:0 auto;padding:14px 14px 40px}
+  header{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+  h1{font-size:19px;margin:0}
+  .toggle{font-size:13px;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:6px 12px;cursor:pointer;color:var(--ink);font-family:inherit}
+  rt{font-size:.55em;color:#6b7280}
+  body.nofuri rt{display:none}
+  .small{font-size:12px;color:var(--sub)}
+  .hide{display:none!important}
+  .screen{display:none}.screen.on{display:block}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+  .grades{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+  .gbtn{border:2px solid var(--main);background:#fffbeb;color:#92400e;border-radius:16px;padding:14px 0;font-size:30px;font-weight:bold;cursor:pointer;font-family:inherit}
+  .gbtn small{display:block;font-size:14px;font-weight:normal}
+  .big{display:block;width:100%;border:0;border-radius:18px;background:var(--main);color:#fff;font-size:23px;font-weight:bold;padding:22px 0;cursor:pointer;box-shadow:0 4px 0 #d97706;margin:6px 0 14px;font-family:inherit}
+  .big:active{transform:translateY(3px);box-shadow:0 1px 0 #d97706}
+  .big small{display:block;font-size:13px;font-weight:normal;margin-top:4px}
+  .streak{display:flex;align-items:center;gap:12px}
+  .streak .fire{font-size:40px;filter:grayscale(1);opacity:.45}
+  .streak.hot{border-color:#fdba74;background:#fff7ed}
+  .streak.hot .fire{filter:none;opacity:1}
+  .streak .sbody{flex:1}
+  .streak b{font-size:32px;color:#ea580c}
+  .streak .best{font-size:13px;color:var(--sub);margin-left:10px}
+  .milestone{background:linear-gradient(135deg,#fde68a,#fdba74);border-radius:18px;padding:18px 12px;margin:16px 0 0}
+  .ms-big{font-size:24px;font-weight:bold;color:#7c2d12}
+  .ms-sub{font-size:15px;color:#7c2d12;margin-top:4px}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px}
+  .stats .card{margin:0;padding:10px 12px}
+  .stats b{font-size:22px}
+  .sec{font-size:14px;color:var(--sub);margin:14px 2px 8px}
+  .week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+  .day{aspect-ratio:1;border-radius:9px;background:var(--line);font-size:12px;display:flex;align-items:center;justify-content:center;color:var(--sub)}
+  .day.d{background:#86efac;color:#14532d;font-weight:bold}
+  .day.td{outline:2px solid var(--main)}
+  .road{display:flex;flex-direction:column;gap:9px}
+  .step{display:flex;align-items:center;gap:8px;font-size:16px;cursor:pointer;border-radius:10px;padding:3px 2px;margin:-3px -2px}
+  .step:active{background:#f3f4f6}
+  .step > span:nth-child(2){flex:1}
+  .step .go{color:#9ca3af;font-size:20px;line-height:1;flex:none}
+  .dot{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;color:#fff;flex:none}
+  .done .dot{background:var(--ok)}.now .dot{background:var(--main)}.todo .dot{background:#d1d5db}
+  .now{font-weight:bold}.todo{color:var(--sub)}
+  .pick{display:flex;gap:6px;margin:4px 0 0}
+  .pick button{flex:1;border:2px solid #e5e7eb;background:#fff;color:#374151;border-radius:12px;padding:9px 0;font-size:16px;font-weight:bold;cursor:pointer;font-family:inherit}
+  .pick button.on{border-color:var(--main);background:#fffbeb;color:#b45309}
+  .pick button:disabled{opacity:.35}
+  .pick.cnt button{padding:6px 0;font-size:14px}
+  .tabs{display:flex;margin:0 0 8px;border-bottom:2px solid #e5e7eb}
+  .tabs button{flex:1;background:none;border:0;border-bottom:3px solid transparent;margin-bottom:-2px;padding:6px 0;font-size:17px;font-weight:bold;color:#6b7280;cursor:pointer;font-family:inherit;line-height:1.2}
+  .tabs button .small{display:block;font-weight:normal;font-size:10px}
+  #tabs-sa button.on{color:var(--sa);border-bottom-color:var(--sa)}
+  #tabs-ko button.on{color:var(--ko);border-bottom-color:var(--ko)}
+  .prog{height:10px;background:var(--line);border-radius:99px;overflow:hidden;margin-bottom:12px}
+  .prog i{display:block;height:100%;background:var(--main);transition:width .3s}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+  .q .meta{font-size:13px;color:var(--sub);margin-bottom:10px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+  .q .text{font-size:25px;line-height:1.7;word-break:break-word;white-space:pre-line}
+  .q .text.long{font-size:20px;line-height:1.8}
+  .fig img,.fig svg{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 10px}
+  .chip{font-size:11px;color:#fff;border-radius:6px;padding:2px 7px}
+  .chip.sa{background:var(--sa)}.chip.ko{background:var(--ko)}.chip.rv{background:#8b5cf6}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .choices.long{grid-template-columns:1fr}
+  .choice{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:16px 6px;min-height:66px;font-size:24px;cursor:pointer;color:var(--ink);font-family:inherit;word-break:break-word}
+  .choices.long .choice{font-size:19px;min-height:54px;padding:12px 8px}
+  .choice:disabled{color:var(--ink);opacity:1}
+  .choice.ok{border-color:var(--ok);background:#f0fdf4}.choice.ng{border-color:var(--ng);background:#fef2f2;color:#9ca3af}
+  .fb{margin:12px 0 6px;font-size:18px;font-weight:bold;min-height:26px}
+  .hint{background:#fffbeb;border:1px solid #fde68a;border-radius:14px;padding:12px 14px;margin-top:8px;font-size:17px;line-height:1.9;display:none;white-space:pre-line}
+  .hint.on{display:block}
+  .hint b{color:#b45309;font-size:13px;display:block}
+  .btn{display:block;width:100%;padding:15px;border:0;border-radius:14px;background:var(--ink);color:#fff;font-size:17px;cursor:pointer;margin-top:10px;font-family:inherit}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.hintbtn{background:#fbbf24;color:#422006}
+  .btn.idk{background:transparent;color:var(--sub);border:1px dashed #d1d5db}
+  .center{text-align:center}
+  .praise{font-size:30px;font-weight:bold;margin:24px 0 6px}
+  .score{font-size:56px;font-weight:bold;color:var(--main)}
+  .lines{font-size:15px;line-height:2;text-align:left}
+  .link{background:none;border:0;color:var(--sub);text-decoration:underline;font-size:13px;cursor:pointer;padding:8px;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>まなびノート <span class="small" id="gradeNow"></span></h1>
+    <button class="toggle" onclick="setFuri(!S.furi)">ふりがな</button>
+  </header>
+
+  <!-- ホーム -->
+  <section class="screen on" id="home">
+    <div id="welcome" class="hide">
+      <div class="card">
+        <b style="font-size:19px">はじめまして！</b>
+        <p style="line-height:1.9;margin:8px 0 0">なんねんせい？ えらぶと、その ねんせいの さんすうと こくごが でるよ。あとから かえられます。</p>
+        <div class="grades" id="gradeBtns"></div>
+      </div>
+    </div>
+
+    <div id="main" class="hide">
+      <div class="pick" id="pick"></div>
+      <div class="pick cnt" id="cnt"><button data-n="5" onclick="setCnt(5)">5もん</button><button data-n="10" onclick="setCnt(10)">10もん</button><button data-n="15" onclick="setCnt(15)">15もん</button></div>
+      <button class="big" id="bigBtn" onclick="startDaily()"></button>
+      <div class="card hide" id="noUnits">この ねんせいの もんだいは、いま じゅんびちゅうです。</div>
+      <div class="card streak" id="streakCard">
+        <div class="fire">🔥</div>
+        <div class="sbody">
+          <div>れんぞく <b id="stStreak">0</b> にち<span class="best">さいこう <span id="stBest">0</span> にち</span></div>
+          <div class="small" id="stNext"></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="card"><div class="small">ふくしゅう（きょうの ぶん）</div><b id="stRev">0</b> もん</div>
+        <div class="card"><div class="small">きょう といた かず</div><b id="stToday">0</b> もん</div>
+      </div>
+      <div class="sec">この 1しゅうかん</div>
+      <div class="week" id="week"></div>
+      <div class="sec">さんすうの すすみぐあい <span class="small">（たんげんを タップすると、その たんげんだけ 5もん）</span></div>
+      <div class="tabs" id="tabs-sa"></div>
+      <div class="card road" id="road-sa"></div>
+      <div class="sec">こくごの すすみぐあい</div>
+      <div class="tabs" id="tabs-ko"></div>
+      <div class="card road" id="road-ko"></div>
+      <div class="center" style="margin-top:16px">
+        <button class="link" onclick="S.grade=null;save();renderHome()">ねんせいを かえる</button>
+        <button class="link" onclick="resetAll()">きろくを すべて けす</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 問題 -->
+  <section class="screen" id="quiz">
+    <div class="prog"><i id="bar"></i></div>
+    <div class="q">
+      <div class="meta"><span class="chip" id="chip"></span><span id="unit"></span><span id="rev"></span></div>
+      <div class="fig hide" id="fig"></div>
+      <div class="text" id="qText"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="fb" id="fb"></div>
+    <div class="hint" id="h1"></div>
+    <div class="hint" id="h2"></div>
+    <div class="hint" id="h3"></div>
+    <button class="btn idk" id="idkBtn" onclick="answer(null,null)">わからない</button>
+    <button class="btn hintbtn hide" id="hintBtn" onclick="moreHint()">ヒントを みる</button>
+    <button class="btn hide" id="nextBtn" onclick="nextQ()">つぎへ</button>
+    <button class="btn ghost" onclick="show('home')">やめる</button>
+  </section>
+
+  <!-- 結果 -->
+  <section class="screen center" id="done">
+    <div class="milestone hide" id="milestone"></div>
+    <div class="praise" id="praise"></div>
+    <div class="score" id="score"></div>
+    <div class="card" style="margin-top:16px" id="doneNote"></div>
+    <button class="btn" id="moreBtn" onclick="startMore()">もう5もん やる</button>
+    <button class="btn ghost" onclick="show('home')">ホームに もどる</button>
+  </section>
+</div>
+<script src="js/common.js"></script>
+<script src="js/san1.js"></script>
+<script src="js/koku1.js"></script>
+<script src="js/app.js"></script>
+<script>if ('serviceWorker' in navigator && location.protocol !== 'file:') navigator.serviceWorker.register('sw.js');</script>
+</body>
+</html>
