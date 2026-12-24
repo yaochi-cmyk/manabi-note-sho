@@ -38,14 +38,14 @@
   function k1() {
     const [k, w, y] = pick(KJ);
     const others = mix(KJ.filter(r => r[0] !== k && r[2] !== y && r[2].length === y.length)).map(r => r[2]).concat(mix(KJ.filter(r => r[2] !== y)).map(r => r[2]));
-    return mc(`「${w}」の 読み方は？`, y, others.slice(0, 6), [`「${k}」の かん字を つかった ことばだよ。`, `${k}：${w}（${y}）`, y]);
+    return mc(`「${w}」の 読み方は？`, y, others.slice(0, 6), [khYomi(2, k), `${k}：${w}（${y}）`, y]);
   }
 
   /* ── 2 かん字の 書き ── */
   function k2() {
     const [k, w, y] = pick(KJ), sims = simOf(k);
     const pool = sims.length >= 3 ? mix(sims) : sims.concat(mix(KJ.map(r => r[0]).filter(x => x !== k && !sims.includes(x))));
-    return mc(`「${y}」を かん字で 書くと？`, w, pool.slice(0, 5).map(s => w.replace(k, s)), ['にて いる かん字を よく 見くらべよう。', (w === k ? `「${y}」は「${k}」と 書く。` : `「${y}」は「${k}」を つかって「${w}」と 書く。`), w]);
+    return mc(`「${y}」を かん字で 書くと？`, w, pool.slice(0, 5).map(s => w.replace(k, s)), [khKaki(2, k), (w === k ? `「${y}」は「${k}」と 書く。` : `「${y}」は「${k}」を つかって「${w}」と 書く。`), w]);
   }
 
   /* ── 3 かたかなで 書く ことば ── */
@@ -58,11 +58,11 @@
     ['どんどん（たいこの 音）', 'ドンドン', ['ドソドソ', 'トントン', 'ドンドソ']], ['かーてん', 'カーテン', ['カアテン', 'カーデン', 'カーテソ']], ['ぶらんこ', 'ブランコ', ['プランコ', 'ブラソコ', 'フランコ']], ['ちゅーりっぷ', 'チューリップ', ['チユーリップ', 'チューリツプ', 'チューリッブ']]];
   function k3() {
     const r = Math.random();
-    if (r < 0.4) { const [w, g] = pick(KATA); return mc(`「${w}」は、どんな なかまの ことば？`, g, KATA_GROUPS.filter(x => x !== g), ['かたかなで 書くのは、ほかの 国から 来た ことば・ほかの 国の 名前・ものの 音・どうぶつの 鳴き声など。', `「${w}」は ${g}。`, g]); }
+    if (r < 0.4) { const [w, g] = pick(KATA); return mc(`「${w}」は、どんな なかまの ことば？`, g, KATA_GROUPS.filter(x => x !== g), [HK2.kata[w], `「${w}」は ${g}。`, g]); }
     if (r < 0.75) { const [w, g] = pick(KATA.filter(x => x[1] !== 'ほかの 国の 人の 名前'));
-      return mc('かたかなで 書かれて いる ことばは どれ？', w, ['さくら', 'おにぎり', 'あさがお', 'かぶとむし', 'ともだち', 'おまつり'], ['ひらがなと かたかなの 形を よく 見くらべよう。', `「${w}」は ${g}で、かたかなで 書かれて いるね。`, w]); }
+      return mc('かたかなで 書かれて いる ことばは どれ？', w, ['さくら', 'おにぎり', 'あさがお', 'かぶとむし', 'ともだち', 'おまつり'], [`${HK2.kata[w]}かたかなは「カ・サ・ト」のような かくばった 字だよ。`, `「${w}」は ${g}で、かたかなで 書かれて いるね。`, w]); }
     const [h, k, ng] = pick(KATA_CHG), w = h.replace(/（.*）/, ''), note = /（/.test(h) ? '\n' + h.match(/（.*）/)[0] : '';
-    return mc(`「${w}」を かたかなで 正しく 書くと？${note}`, k, ng, ['のばす 音は「ー」、小さい 字（ッ・ャ・ュ・ョ）、「゛」と「゜」に 気を つけよう。', `${w} → ${k}`, k]);
+    return mc(`「${w}」を かたかなで 正しく 書くと？${note}`, k, ng, [HK2.kataChg[k], `のばす 音は「ー」、小さい 字（ッ・ャ・ュ・ョ）、「゛」と「゜」に 気を つけよう。${w} → ${k}`, k]);
   }
 
   /* ── 4 主語と 述語 ── */
@@ -74,10 +74,10 @@
   function k4() {
     const [s, sb, vb, kind] = pick(SV), words = s.replace('。', '').split(' '), k = R(0, 2);
     const H = '「だれが（なにが）」に あたる ことばを 主語、「どうする・どんなだ・なんだ」に あたる ことばを 述語という。';
-    if (k === 0) return mc(`${s}\nこの 文の 主語（だれが・なにが）は？`, sb, words.filter(w => w !== sb), [H, `「${vb}」のは だれ（なに）？`, sb]);
-    if (k === 1) return mc(`${s}\nこの 文の 述語は？`, vb, words.filter(w => w !== vb), [H, '述語は ふつう 文の さいごに あるよ。', vb]);
+    if (k === 0) return mc(`${s}\nこの 文の 主語（だれが・なにが）は？`, sb, words.filter(w => w !== sb), [`さいごの「${vb}」を 見よう。それは だれ（なに）の ことかな？「が」や「は」が ついて いる ことばだよ。`, H, sb]);
+    if (k === 1) return mc(`${s}\nこの 文の 述語は？`, vb, words.filter(w => w !== vb), [`「${sb}」どう する？ どんなだ？ なんだ？ その 答えに なる ことばを、文の さいごの ほうで さがそう。`, H, vb]);
     return mc(`${s}\nこの 文は どの かたち？`, kind, ['なにが どうする', 'なにが どんなだ', 'なにが なんだ', 'だれが どうする', 'だれが なんだ'].filter(x => x.split(' ')[1] !== kind.split(' ')[1]),
-      ['述語を 見て、「どうする」「どんなだ」「なんだ」の どれかを 考えよう。', `主語「${sb}」、述語「${vb}」`, kind]);
+      [`「${sb} ${vb}」の「${vb}」を 見よう。うごきなら「どうする」、ようすなら「どんなだ」、ものや 人の 名前なら「なんだ」。`, `主語「${sb}」、述語「${vb}」`, kind]);
   }
 
   /* ── 5 ようすを あらわす ことば・にた いみ・はんたいの いみ ── */
@@ -90,11 +90,11 @@
     ['あさ', 'よる'], ['おもて', 'うら'], ['入る', '出る'], ['はじまる', 'おわる'], ['まえ', 'うしろ'], ['ひろい', 'せまい']];
   function k5() {
     const r = Math.random();
-    if (r < 0.4) { const [s, a, ng] = pick(YOUSU); return mc(`${s}\n（　）に 合う ことばは？`, a, ng, ['ようすを 思いうかべて みよう。', `「${s.replace('（　）', a)}」が いちばん ようすに 合う。`, a]); }
+    if (r < 0.4) { const [s, a, ng] = pick(YOUSU); return mc(`${s}\n（　）に 合う ことばは？`, a, ng, [HK2.yousu[a], `「${s.replace('（　）', a)}」が いちばん ようすに 合う。`, a]); }
     if (r < 0.7) { const [x, y] = pick(NITA), rev = Math.random() < 0.5, q = rev ? y : x, a = rev ? x : y;
-      return mc(`「${q}」と にた いみの ことばは？`, a, mix(HANTAI).flat().slice(0, 5), ['同じような ようすを あらわす ことばを さがそう。', `${x} ≒ ${y}`, a]); }
+      return mc(`「${q}」と にた いみの ことばは？`, a, mix(HANTAI).flat().slice(0, 5), [HK2.nita[x], `${x} ≒ ${y}`, a]); }
     const [x, y] = pick(HANTAI), rev = Math.random() < 0.5, q = rev ? y : x, a = rev ? x : y;
-    return mc(`「${q}」の はんたいの いみの ことばは？`, a, mix(HANTAI.filter(p => !p.includes(q))).flat().slice(0, 5), ['はんたいの ようすを 思いうかべよう。', `${x} ⇔ ${y}`, a]);
+    return mc(`「${q}」の はんたいの いみの ことばは？`, a, mix(HANTAI.filter(p => !p.includes(q))).flat().slice(0, 5), [HK2.hantaiSp[q] || `「${HK2.hantai[x]} ${q}」と 言うね。その ぎゃくは「${HK2.hantai[x]} …」何と 言うかな？`, `${x} ⇔ ${y}`, a]);
   }
 
   /* ── 6 組み合わせた ことば ── */
@@ -105,9 +105,9 @@
     ['ころぶ', 'まわる', 'ころげまわる', ['ころぶまわる', 'ころんまわる', 'ころがるまわる']], ['かい', 'もの', 'かいもの', ['かうもの', 'かいぼの', 'かったもの']], ['ゆき', 'だるま', 'ゆきだるま', ['ゆきたるま', 'ゆだるま', 'ゆきのだるま']]];
   function k6() {
     const [a, b, w, ng] = pick(KUMI);
-    if (Math.random() < 0.65) return mc(`「${a}」と「${b}」を 組み合わせると？`, w, ng, ['二つの ことばを 組み合わせると、はじめの 音や おわりの 音が かわる ことが あるよ。', `${a}＋${b} → ${w}`, w]);
+    if (Math.random() < 0.65) return mc(`「${a}」と「${b}」を 組み合わせると？`, w, ng, [HK2.kumi[w][0], `${a}＋${b} → ${w}`, w]);
     const others = mix(KUMI.filter(x => x[2] !== w)).slice(0, 3).map(x => `「${x[0]}」と「${x[1]}」`);
-    return mc(`「${w}」は、どの ことばを 組み合わせた ことば？`, `「${a}」と「${b}」`, others, ['ことばを 二つに 分けて みよう。', `${w} → ${a}＋${b}`, `「${a}」と「${b}」`]);
+    return mc(`「${w}」は、どの ことばを 組み合わせた ことば？`, `「${a}」と「${b}」`, others, [`「${w}」は「${HK2.kumi[w][1]}」の こと。前と 後ろに 分けて、もとの ことばを 考えよう。`, `${w} → ${a}＋${b}`, `「${a}」と「${b}」`]);
   }
 
   /* ── 7 同じ ぶぶんを もつ かん字 ── */
@@ -120,9 +120,9 @@
     if (Math.random() < 0.5) {
       const ans = pick(ks.filter(x => x !== k));
       return mc(`「${k}」と 同じ ぶぶん（${p}）を もつ かん字は どれ？`, ans, others.map(x => pick(x[2])),
-        [`「${k}」の 左がわや 上がわを よく 見よう。`, `「${p}」（${nm}）の なかま：${ks.join('・')}。${rule}`, ans]);
+        [`「${k}」の ${HK2.bubun[p]}に「${p}」が あるね。えらぶ 字の ${HK2.bubun[p]}を 1つずつ 見くらべよう。`, `「${p}」（${nm}）の なかま：${ks.join('・')}。${rule}`, ans]);
     }
-    return mc(`「${ks.slice(0, 3).join('・')}」に 共通して いる ぶぶんは？`, `${p}（${nm}）`, others.map(x => `${x[0]}（${x[1]}）`), ['三つの かん字を よく 見くらべよう。', `${ks.slice(0, 3).join('・')}には みんな「${p}」が ある。${rule}`, `${p}（${nm}）`]);
+    return mc(`「${ks.slice(0, 3).join('・')}」に 共通して いる ぶぶんは？`, `${p}（${nm}）`, others.map(x => `${x[0]}（${x[1]}）`), [`三つとも、${HK2.bubun[p]}に 同じ 形が あるよ。${rule}`, `${ks.slice(0, 3).join('・')}には みんな「${p}」が ある。${rule}`, `${p}（${nm}）`]);
   }
 
   /* ── 8 お話を 読もう ── */
@@ -147,8 +147,8 @@
         ['ゆいさんは 星の ことを 何だと 思いましたか。', 'お月さまの 友だち', ['お月さまの 子ども', 'ながれ星', 'ひこうきの 光']]]],
   ];
   function k8() {
-    const [st, qs] = pick(STORY), [q, a, ng] = pick(qs);
-    return mc(`${st}\n\n${q}`, a, ng, ['お話を もう一ど ゆっくり 読もう。', 'しつもんの ことば（だれ・どこ・いつ・何・なぜ）に 合う ところを さがそう。「なぜ」は「〜から」と 答えるよ。', a]);
+    const si = R(0, STORY.length - 1), [st, qs] = STORY[si], qi = R(0, qs.length - 1), [q, a, ng] = qs[qi];
+    return mc(`${st}\n\n${q}`, a, ng, [HK2.story[si][qi], 'しつもんの ことば（だれ・どこ・いつ・何・なぜ）に 合う ところを さがそう。「なぜ」は「〜から」と 答えるよ。', a]);
   }
 
   const U = [['かん字の 読み（2年の 字）', k1], ['かん字の 書き（2年の 字）', k2], ['かたかなで 書く ことば', k3], ['主語と 述語', k4],

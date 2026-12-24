@@ -14,9 +14,9 @@
   function k1() {
     const [e, w, ng] = pick(HIRA);
     if (Math.random() < 0.7) return mc(`${e}\nこれは なに？ ただしい かきかたは どれ？`, w, ng,
-      ['ひとつずつ ゆっくり こえに だして よもう。', 'にて いる じ（ね・れ・わ、さ・ち、め・ぬ）や、てん（゛）に きを つけよう。', w]);
+      [HK1.hira[w][0], 'にて いる じ（ね・れ・わ、さ・ち、め・ぬ）や、てん（゛）に きを つけよう。', w]);
     const [e2, w2] = pick(HIRA.filter(x => x[1] !== w)), [e3, w3] = pick(HIRA.filter(x => ![w, w2].includes(x[1]))), [e4, w4] = pick(HIRA.filter(x => ![w, w2, w3].includes(x[1])));
-    return mc(`「${w}」は どれ？`, e, [e2, e3, e4], ['ことばを こえに だして よもう。', `「${w}」の えを さがそう。`, `${e}（${w}）`]);
+    return mc(`「${w}」は どれ？`, e, [e2, e3, e4], [HK1.hira[w][1], `「${w}」の えを さがそう。`, `${e}（${w}）`]);
   }
 
   /* ── 2 のばす おん・ちいさい「っ」「ゃ・ゅ・ょ」 ── */
@@ -39,7 +39,7 @@
     ['🐟 すいそうで かう あかい さかな', 'きんぎょ', ['きんぎよ', 'きんぎゅ', 'きんごよ'], '「ぎょ」の「ょ」は ちいさく かく。']];
   function k2() {
     const [hint, w, ng, rule] = pick(NOBASU);
-    return mc(`${hint}\nただしい かきかたは どれ？`, w, ng, ['こえに だして、のばす ところや つまる ところを たしかめよう。', rule, w]);
+    return mc(`${hint}\nただしい かきかたは どれ？`, w, ng, [HK1.nobasu[w], rule, w]);
   }
 
   /* ── 3 「は」「を」「へ」 ── */
@@ -53,7 +53,7 @@
     わ: 'ことばの なかの「わ」（わたし）は そのまま「わ」と かく。', お: 'ことばの なかの「お」（おかあさん）は そのまま「お」と かく。' };
   function k3() {
     const [s, a, ng] = pick(HAWO);
-    return mc(`${s.replace('＿', BL)}\n${BL}に はいる じは？`, a, ng, ['こえに だして よもう。ことばと ことばを つなぐ ところかな？', HAWO_RULE[a], s.replace('＿', a)]);
+    return mc(`${s.replace('＿', BL)}\n${BL}に はいる じは？`, a, ng, [HK1.hawo[s], HAWO_RULE[a], s.replace('＿', a)]);
   }
 
   /* ── 4 かたかな ── */
@@ -66,10 +66,10 @@
   function k4() {
     if (Math.random() < 0.75) {
       const [e, w, ng] = pick(KATA);
-      return mc(`${e}\nかたかなで ただしく かいて いるのは どれ？`, w, ng, ['にて いる かたかな（シ・ツ、ソ・ン、ク・ケ・ワ）に きを つけよう。', 'のばす おんは「ー」で かく。てん（゛）と まる（゜）も よく みよう。', w]);
+      return mc(`${e}\nかたかなで ただしく かいて いるのは どれ？`, w, ng, [HK1.kata[w], 'にて いる かたかな（シ・ツ、ソ・ン、ク・ケ・ワ）に きを つけよう。のばす おんは「ー」で かく。てん（゛）と まる（゜）も よく みよう。', w]);
     }
     const [w, ng] = pick(KATA_W);
-    return mc('かたかなで かかれて いる ことばは どれ？', w, ng, ['ひらがなと かたかなの かたちを よく みくらべよう。かたかなは、まっすぐな せんが おおいよ。', `「${w}」は かたかなで かかれて いるね。`, w]);
+    return mc('かたかなで かかれて いる ことばは どれ？', w, ng, [`${HK1.kataW[w]}かたかなは、ひらがなより まっすぐな せんが おおいよ。`, `「${w}」は かたかなで かかれて いるね。`, w]);
   }
 
   /* ── 5 かんじ（1ねんせいの 80じ） ── */
@@ -95,10 +95,10 @@
     if (Math.random() < 0.5) {
       const others = mix(KJ.filter(r => r[0] !== k && r[2].length === y.length)).map(r => r[2]).concat(mix(KJ.filter(r => r[0] !== k)).map(r => r[2]));
       return mc(`「${w}」の よみかたは？`, y, [...simOf(k).map(s => (KJ.find(r => r[0] === s) || [])[2]).filter(Boolean), ...others].slice(0, 6),
-        [`「${k}」の かんじを つかった ことばだよ。`, `${k}：${w}（${y}）`, y]);
+        [khYomi(1, k), `${k}：${w}（${y}）`, y]);
     }
     const sims = simOf(k), pool = mix(sims.length >= 3 ? sims : sims.concat(mix(KJ.map(r => r[0]).filter(x => x !== k && !sims.includes(x))).slice(0, 3 - sims.length)));
-    return mc(`「${y}」を かんじで かくと？`, w, pool.map(s => w.replace(k, s)), ['にて いる かんじを よく みくらべよう。', `「${y}」は「${k}」を つかって「${w}」と かく。`, w]);
+    return mc(`「${y}」を かんじで かくと？`, w, pool.map(s => w.replace(k, s)), [khKaki(1, k), `「${y}」は「${k}」を つかって「${w}」と かく。`, w]);
   }
 
   /* ── 6 ぶんの かたち（だれが・なにを・どうする）、まる・てん・かぎ ── */
@@ -115,10 +115,10 @@
     if (Math.random() < 0.7) {
       const [s, who, what, act] = pick(BUN), k = R(0, 2), Q = ['だれが（なにが）', 'なにを', 'どう する'][k], ans = [who, what, act][k];
       return mc(`${s}\nこの ぶんで「${Q}」に あたる ことばは？`, ans, [who, what, act, s.split(' ')[0] === who ? 'あさ' : 'ぼくが'].filter(x => x !== ans).concat(['きょう']),
-        ['ぶんは「だれが」「なにを」「どう する」で できて いるよ。', `だれが：${who}　なにを：${what}　どう する：${act}`, ans]);
+        [[`「${act}」のは だれ（なに）かな？「〜が」と いう ことばを さがそう。`, `「${who} なにを ${act}」のかな？「〜を」と いう ことばを さがそう。`, `「${who} ${what}」、どう するのかな？ ぶんの さいごを みよう。`][k], `だれが：${who}　なにを：${what}　どう する：${act}`, ans]);
     }
-    const [q, a, ng, rule] = pick(MARU);
-    return mc(q, a, ng, ['まる（。）・てん（、）・かぎ（「」）の つかいかたを おもいだそう。', rule, a]);
+    const mi = R(0, MARU.length - 1), [q, a, ng, rule] = MARU[mi];
+    return mc(q, a, ng, [HK1.maru[mi], rule, a]);
   }
 
   /* ── 7 なかまの ことば・はんたいの ことば・かずの かぞえかた ── */
@@ -132,13 +132,13 @@
   function k7() {
     const r = Math.random();
     if (r < 0.35) { const [ws, a, ng] = pick(NAKAMA);
-      return mc(`「${ws}」を まとめて いうと？`, a, ng, ['3つに にて いる ところは なにかな？', `${ws}は どれも ${a}。`, a]); }
+      return mc(`「${ws}」を まとめて いうと？`, a, ng, [HK1.nakama[a], `${ws}は どれも ${a}。`, a]); }
     if (r < 0.7) { const [x, y] = pick(HANTAI), rev = Math.random() < 0.5, q = rev ? y : x, a = rev ? x : y;
       return mc(`「${q}」の はんたいの いみの ことばは？`, a, mix(HANTAI.filter(p => !p.includes(q))).flat().slice(0, 5),
-        ['はんたいの ようすを おもいうかべよう。', `${x} ⇔ ${y}`, a]); }
+        [`「${HK1.hantai[x]} ${q}」と いうよね。その ぎゃくの ようすは、「${HK1.hantai[x]} …」なんと いうかな？`, `${x} ⇔ ${y}`, a]); }
     const [nm, js, e] = pick(KAZOE), all = [...new Set(KAZOE.map(x => x[1]))];
     return mc(`${e}\n${nm}を かぞえる とき、1（いっ／いち）の あとに つける ことばは？\n${nm}が 1${BL}`, js, all.filter(x => x !== js),
-      ['ものに よって かぞえかたが ちがうよ。', 'ほそながい もの＝ほん（ぽん）、うすい もの＝まい、のりもの＝だい、とり＝わ、ちいさい どうぶつ＝ひき（ぴき）、ほん＝さつ', `${nm} 1${js}`]);
+      [HK1.kazoe[nm], 'ほそながい もの＝ほん（ぽん）、うすい もの＝まい、のりもの＝だい、とり＝わ、ちいさい どうぶつ＝ひき（ぴき）、ほん＝さつ', `${nm} 1${js}`]);
   }
 
   /* ── 8 おはなしを よもう ── */
@@ -164,8 +164,8 @@
         ['ゆきだるまの はなには なにを つけましたか。', 'にんじん', ['いし', 'えだ', 'ぼうし']]]],
   ];
   function k8() {
-    const [st, qs] = pick(STORY), [q, a, ng] = pick(qs);
-    return mc(`${st}\n\n${q}`, a, ng, ['おはなしを もういちど ゆっくり よもう。', `しつもんの ことば（だれ・どこ・なに・どう）に あう ところを さがそう。`, a]);
+    const si = R(0, STORY.length - 1), [st, qs] = STORY[si], qi = R(0, qs.length - 1), [q, a, ng] = qs[qi];
+    return mc(`${st}\n\n${q}`, a, ng, [HK1.story[si][qi], `しつもんの ことば（だれ・どこ・なに・どう）に あう ところを さがそう。`, a]);
   }
 
   const U = [['ひらがな（にて いる じ）', k1], ['のばす おん・ちいさい「っ」「ゃゅょ」', k2], ['「は」「を」「へ」の つかいかた', k3], ['かたかな', k4],
