@@ -1,6 +1,6 @@
 // 電波がなくても使えるように、アプリのファイルを端末に保存しておく。
 // ファイルを更新したら VERSION の数字を上げる（古い保存分が入れかわる）。
-const VERSION = 'manabi-sho-v6';
+const VERSION = 'manabi-sho-v7';
 const FILES = ['./', './index.html', './js/common.js', './js/hint_kanji.js', './js/hint_ko.js', './js/san1.js', './js/koku1.js', './js/san2.js', './js/koku2.js', './js/san3.js', './js/koku3.js', './js/san4.js', './js/koku4.js', './js/app.js', './manifest.json',
   './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png'];
 
