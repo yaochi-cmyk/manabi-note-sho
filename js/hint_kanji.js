@@ -13,6 +13,7 @@ const KHINT = (() => {
   };
   const parse = (g, src) => Object.fromEntries(src.trim().split('\n').map(l => { const k = [...l.trim()][0], [m, f] = l.trim().slice(k.length + 1).split('|'); return [k, { m, f: shape(f, g) }]; }));
   return {
+    shape,
     1: parse(1, `
 一 りんごが 1こ。「つ」を つけて かぞえると？|よこの せんが 1ぽん。
 右 おはしを もつ ひとが おおい ほうの て。|「ナ」の したに「口」。
